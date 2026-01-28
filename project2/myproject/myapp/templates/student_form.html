@@ -1,0 +1,110 @@
+   
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+
+
+     <style> 
+        body{
+            margin: 0%;
+            padding: 0%;
+            background: linear-gradient(135deg,#e0f7fa,#bdebf2);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .form-container {
+            background-color: white;
+            padding: 30px 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+        h2 {
+            text-align: center;
+            color: #00796b;
+            margin-bottom: 20px;
+
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+            color: #333;
+
+        }
+        input[ type="text"],
+        input[ type="email"] {
+            width: 100%;
+            padding: 10%;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+        button{
+            width: 100%;
+            padding: 12px;
+            background-color: #00796b;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 6px;
+            margin-top: 20px;
+            
+
+        } 
+
+    </style>  
+</head>
+<body>
+    
+ 
+
+    
+    <div class="form-container ">
+        <h2>Liste des Etudiants</h2>
+        <form method="POST">
+            
+            {% csrf_token %}
+            
+                <label for="first_name">Prenom</label>
+                <input type="text"  id="first_name" name="first_name">
+            
+                <label for="last_name">Nom</label>
+                <input type="text"  id="last_name" name="last_name">
+
+        
+                <label for="address">Adresse</label>
+                <input type="text"  id="address" name="address">
+
+            
+                <label for="email">Email</label>
+                <input type="email"  id="email" name="email">
+
+
+            
+            <button type="submit" >Sauvegarder</button>
+            <a href="{% url 'student_list' %} " class="btn btn-secondary mb-3">Return</a>
+        </form>
+
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    
+
+
+  
+</body>
+</html>
+
+
+    
